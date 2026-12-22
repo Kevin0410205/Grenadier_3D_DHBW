@@ -1,0 +1,136 @@
+/* Grenadier 3D Explorer · Service Worker V11
+   - GitHub Actions ersetzt __GRENADIER_BUILD_ID__ bei jedem Push. Dadurch erkennt jede installierte App das Update.
+   - CORE   wird bei der Installation vollständig gespeichert (App startet danach offline).
+   - EXTRA  (Dokumente, Töne, Explosionsbild) wird im Hintergrund oder bei der ersten Nutzung gespeichert.
+   - MEDIA  Intro-Videos; HQ_MEDIA nur über den Knopf „Offline speichern“. */
+const BUILD_TOKEN='__GRENADIER_BUILD_ID__';
+const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v11':BUILD_TOKEN;
+const SHELL_PREFIX='grenadier-shell-';
+const VERSION=SHELL_PREFIX+BUILD_ID;
+const MEDIA_CACHE='grenadier-media-v11';
+const SCOPE=self.registration.scope;
+const HOME=new URL('./index.html',SCOPE).href;
+const CORE=['./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-info.json','./install.html','./404.html',
+ './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png',
+ './assets/img/intro-cover-wide.webp','./assets/img/intro-cover-portrait.webp','./assets/img/intro-cover-square.webp'];
+const EXTRA=[
+ './assets/img/explosion.webp',
+ './assets/img/explosion-anchors.json',
+ './assets/img/intro-end-wide.webp',
+ './assets/img/intro-end-portrait.webp',
+ './assets/img/intro-end-square.webp',
+ './assets/audio/bonnet-close.wav',
+ './assets/audio/bonnet-open.wav',
+ './assets/audio/idle.wav',
+ './assets/audio/load.wav',
+ './assets/audio/rear-close.wav',
+ './assets/audio/rear-open.wav',
+ './assets/audio/spanner-clink.wav',
+ './assets/audio/suv-door-close.wav',
+ './assets/audio/suv-door-open.wav',
+ './assets/audio/warning-gong.wav',
+ './assets/docs/page-1.webp',
+ './assets/docs/page-2.webp',
+ './assets/docs/page-3.webp',
+ './assets/docs/page-4.webp',
+ './assets/docs/page-5.webp',
+ './assets/docs/page-6.webp',
+ './assets/docs/page-7.webp',
+ './assets/docs/page-8.webp',
+ './assets/docs/page-9.webp',
+ './assets/docs/page-10.webp',
+ './assets/docs/page-11.webp',
+ './assets/docs/page-12.webp',
+ './assets/docs/page-13.webp',
+ './assets/docs/page-14.webp',
+ './assets/docs/page-15.webp',
+ './assets/docs/page-16.webp',
+ './assets/docs/page-17.webp',
+ './assets/docs/INEOS_Grenadier_Steuergeraete.pdf',
+ './assets/docs/INEOS_Grenadier_Steuergeraete.docx'
+];
+const MEDIA=['./media/intro-wide.mp4','./media/intro-portrait.mp4'];
+const HQ_MEDIA=['./media/intro-wide-hq-v10.mp4','./media/intro-portrait-hq-v10.mp4'];
+const urlFor=p=>new URL(p,SCOPE).href;
+const coreURLs=new Set([HOME,...CORE.map(urlFor)]);
+const extraURLs=new Set(EXTRA.map(urlFor));
+const mediaURLs=new Set([...MEDIA,...HQ_MEDIA].map(urlFor));
+const usable=r=>r.ok&&r.status===200&&r.type!=='opaque';
+
+async function mediaStatus(){const c=await caches.open(MEDIA_CACHE);return Promise.all(MEDIA.map(async p=>({name:p,ready:!!(await c.match(urlFor(p)))})));}
+async function extrasReady(){const c=await caches.open(VERSION);const hits=await Promise.all(EXTRA.map(p=>c.match(urlFor(p))));return hits.every(Boolean);}
+
+/* Ein bereits gespeichertes Video nur dann neu laden, wenn es sich auf dem Server geändert hat. */
+async function mediaUnchanged(url,cached){
+ try{const head=await fetch(url,{method:'HEAD',cache:'no-cache'});const size=Number(head.headers.get('content-length'));
+  if(!head.ok||!size||head.headers.get('content-encoding'))return true;return (await cached.blob()).size===size;}catch{return true;}
+}
+async function cacheAll(force,client,includeHQ){
+ const shell=await caches.open(VERSION),media=await caches.open(MEDIA_CACHE);
+ const jobs=[...EXTRA.map(p=>({p,cache:shell,video:false})),...(includeHQ?[...MEDIA,...HQ_MEDIA]:MEDIA).map(p=>({p,cache:media,video:true}))];
+ let stored=0,done=0;const errors=[];
+ for(const {p,cache,video} of jobs){const url=urlFor(p);
+  try{const cached=await cache.match(url);
+   if(!cached||(video&&force&&!(await mediaUnchanged(url,cached)))){
+    const response=await fetch(url,{cache:'no-cache'});if(!usable(response))throw Error('Ungültige Antwort '+response.status);
+    await cache.put(url,response);stored++;}
+  }catch(e){errors.push(p+': '+String(e));}
+  done++;client?.postMessage({type:'CACHE_MEDIA_PROGRESS',done,total:jobs.length});
+ }
+ return {stored,errors,media:await mediaStatus(),extras:await extrasReady(),version:VERSION};
+}
+
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ try{const cache=await caches.open(VERSION);
+  await Promise.all([HOME,...CORE.map(urlFor)].map(async url=>{
+   const response=await fetch(new Request(url,{cache:'reload'}));
+   if(!usable(response))throw Error('PWA-Datei fehlt: '+url);
+   if(url===HOME&&!response.headers.get('content-type')?.includes('text/html'))throw Error('App-Startdatei nicht verfügbar');
+   await cache.put(url,response);}));
+ }catch(error){await caches.delete(VERSION);throw error;}
+})()));
+
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ // Alte Programmstände und alte Videos vollständig entfernen (spart Speicher auf dem Gerät).
+ const keys=await caches.keys();
+ await Promise.all(keys.filter(k=>k.startsWith('grenadier-')&&k!==VERSION&&k!==MEDIA_CACHE).map(k=>caches.delete(k)));
+ await self.clients.claim();
+})()));
+
+async function serveMedia(req,url){
+ const cache=await caches.open(MEDIA_CACHE),cached=await cache.match(url.href);
+ if(cached){const match=/^bytes=(\d*)-(\d*)$/.exec((req.headers.get('range')||'').trim());
+  if(!match)return cached;
+  const data=await cached.blob(),total=data.size;let start=match[1]?Number(match[1]):null,end=match[2]?Number(match[2]):null;
+  if(start===null&&end!==null){start=Math.max(0,total-end);end=total-1;}else{start=start??0;end=end??total-1;}
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=total||start<0||end<start)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+total}});
+  end=Math.min(end,total-1);
+  return new Response(data.slice(start,end+1),{status:206,headers:{'Content-Type':'video/mp4','Content-Range':`bytes ${start}-${end}/${total}`,'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'}});
+ }
+ try{return await fetch(req);}catch{return new Response('Video offline nicht gespeichert',{status:503});}
+}
+/* Dokumente, Töne und Bilder: gespeichert = sofort, sonst laden und für das nächste Mal behalten. */
+async function serveExtra(req,url,event){
+ const cache=await caches.open(VERSION),saved=await cache.match(url.href);if(saved)return saved;
+ try{const response=await fetch(req);if(usable(response)&&!req.headers.has('range'))event.waitUntil(cache.put(url.href,response.clone()).catch(()=>{}));return response;}
+ catch{return new Response('Datei offline nicht gespeichert',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
+}
+async function serveShell(req,url){
+ const cache=await caches.open(VERSION);const saved=await cache.match(url);if(saved)return saved;
+ try{return await fetch(req);}catch{return new Response('App offline nicht verfügbar',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
+}
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;
+ const url=new URL(req.url);url.hash='';if(url.origin!==self.location.origin||!url.href.startsWith(SCOPE))return;
+ if(mediaURLs.has(url.href)){event.respondWith(serveMedia(req,url));return;}
+ if(extraURLs.has(url.href)){event.respondWith(serveExtra(req,url,event));return;}
+ if(coreURLs.has(url.href)){event.respondWith(serveShell(req,url.href));return;}
+ if(req.mode==='navigate')event.respondWith(serveShell(req,HOME));
+});
+
+self.addEventListener('message',event=>{
+ if(!event.source?.url||new URL(event.source.url).origin!==self.location.origin||!event.source.url.startsWith(SCOPE))return;
+ const msg=event.data||{},reply=data=>event.source?.postMessage(data);
+ if(msg.type==='SKIP_WAITING')self.skipWaiting();
+ if(msg.type==='OFFLINE_STATUS')event.waitUntil((async()=>{const c=await caches.open(VERSION);reply({type:'OFFLINE_STATUS',ready:!!(await c.match(HOME)),extras:await extrasReady(),version:VERSION,buildId:BUILD_ID,media:await mediaStatus(),requestId:msg.requestId});})());
+ if(msg.type==='CACHE_MEDIA')event.waitUntil((async()=>{reply({type:'CACHE_MEDIA_RESULT',...await cacheAll(!!msg.force,event.source,!!msg.includeHQ)});})());
+});

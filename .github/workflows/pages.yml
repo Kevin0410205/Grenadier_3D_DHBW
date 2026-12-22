@@ -1,0 +1,71 @@
+name: Grenadier auf GitHub Pages veröffentlichen
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v7
+
+      - name: Dateien prüfen
+        run: |
+          node --check sw.js
+          node --check assets/app.js
+          python3 - <<'PY'
+          import json, re, subprocess, tempfile
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          for match in re.finditer(r'<script\b[^>]*>(.*?)</script>', html, re.S | re.I):
+              if not match.group(1).strip():
+                  continue
+              with tempfile.NamedTemporaryFile(suffix='.js', mode='w', encoding='utf-8') as tmp:
+                  tmp.write(match.group(1)); tmp.flush()
+                  subprocess.run(['node', '--check', tmp.name], check=True)
+          json.loads(Path('manifest.webmanifest').read_text(encoding='utf-8'))
+          sw = Path('sw.js').read_text(encoding='utf-8')
+          files = {f.split('?')[0] for f in re.findall(r"'(\./[^']+\.[a-z0-9]+(?:\?v=)?)'", sw)}
+          files |= {'./index.html', './sw.js'}
+          missing = sorted(f for f in files if not Path(f).is_file())
+          if missing:
+              raise SystemExit('Fehlende Dateien: ' + ', '.join(missing))
+          for name in ('sw.js', 'index.html'):
+              if '__GRENADIER_BUILD_ID__' not in Path(name).read_text(encoding='utf-8'):
+                  raise SystemExit('Build-ID-Platzhalter fehlt in ' + name)
+          PY
+
+      - name: Website zusammenstellen und Version stempeln
+        run: |
+          rm -rf _site && mkdir _site
+          cp index.html sw.js manifest.webmanifest install.html 404.html .nojekyll _site/
+          cp -R assets icons media _site/
+          sed -i "s/__GRENADIER_BUILD_ID__/${GITHUB_SHA}/g" _site/sw.js _site/index.html
+          printf '{\n  "build_id": "%s",\n  "deployed_at": "%s"\n}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/build-info.json
+
+      - name: GitHub Pages vorbereiten
+        uses: actions/configure-pages@v6
+
+      - name: Website hochladen
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site
+
+      - name: Website veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v5

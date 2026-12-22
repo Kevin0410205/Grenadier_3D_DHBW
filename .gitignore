@@ -1,0 +1,19 @@
+_site/
+.DS_Store
+Thumbs.db
+desktop.ini
+# Schutz vor versehentlichem Hochladen privater Dateien
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+*.zip
+*.7z
+*.env
+.env*
+*.pst
+*.eml
+*.msg
+# Ausnahme: die bereinigte Word-Datei der Website
+!assets/docs/INEOS_Grenadier_Steuergeraete.docx
