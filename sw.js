@@ -1,26 +1,19 @@
-/* Grenadier 3D Explorer · Service Worker V16
+/* Grenadier 3D Explorer · Service Worker V18
    - GitHub Actions ersetzt __GRENADIER_BUILD_ID__ bei jedem Push. Dadurch erkennt jede installierte App das Update.
    - CORE   wird bei der Installation vollständig gespeichert (App startet danach offline).
    - EXTRA  (Dokumente, Töne, Explosionsbild) wird im Hintergrund oder bei der ersten Nutzung gespeichert.
    - MEDIA  Intro-Videos; HQ_MEDIA nur über den Knopf „Offline speichern“. */
 const BUILD_TOKEN='__GRENADIER_BUILD_ID__';
-const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v16':BUILD_TOKEN;
+const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v18':BUILD_TOKEN;
 const SHELL_PREFIX='grenadier-shell-';
 const VERSION=SHELL_PREFIX+BUILD_ID;
 const MEDIA_CACHE='grenadier-media-v16';
 const SCOPE=self.registration.scope;
 const HOME=new URL('./index.html',SCOPE).href;
 const CORE=['./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-info.json','./install.html','./404.html',
- './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png',
- './assets/img/intro-cover-wide.webp','./assets/img/intro-cover-portrait.webp'];
-const EXTRA=[
- './assets/img/explosion.webp',
- './assets/img/explosion-anchors.json',
- './assets/img/intro-end-wide.webp',
- './assets/img/intro-end-portrait.webp',
- './assets/img/intro-end-square.webp',
- './assets/licht-v16.bin',
+ './assets/licht-v17.bin',
  './assets/env/wueste.webp',
+ './assets/env/kabine.webp',
  './assets/tex/boden.webp',
  './assets/tex/himmel.webp',
  './assets/tex/kunststoff.webp',
@@ -30,6 +23,14 @@ const EXTRA=[
  './assets/tex/spur.webp',
  './assets/tex/staub.webp',
  './assets/tex/teppich.webp',
+ './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png',
+ './assets/img/intro-cover-wide.webp','./assets/img/intro-cover-portrait.webp'];
+const EXTRA=[
+ './assets/img/explosion.webp',
+ './assets/img/explosion-anchors.json',
+ './assets/img/intro-end-wide.webp',
+ './assets/img/intro-end-portrait.webp',
+ './assets/img/intro-end-square.webp',
  './assets/audio/bonnet-close.wav',
  './assets/audio/bonnet-open.wav',
  './assets/audio/idle.wav',
