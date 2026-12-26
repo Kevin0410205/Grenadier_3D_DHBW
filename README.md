@@ -1,8 +1,19 @@
-# INEOS Grenadier · 3D Explorer V21
+# INEOS Grenadier · 3D Explorer V22
 
 Interaktives Studienmodell des INEOS Grenadier: drehbares 3D-Modell mit Rundgang zu Fuß, 17 Steuergeräte mit Dokumentation, Explosionsansicht und modellbasierte Prüfstandssimulation. Läuft im Browser und als installierbare App (PWA), auch offline.
 
 Studienprojekt. Keine offizielle Anwendung von INEOS Automotive.
+
+## Neu in V22
+
+- **Motorklang:** Der 3,0-l-Reihensechszylinder klingt aus echten Aufnahmen eines BMW-Diesels. Jede Zündung löst ein Stück der Aufnahme im Takt der Kurbelwelle aus. Beim Gasgeben steigen Zündfolge, Verbrennungsgeräusch, Ansaugluft und Lader mit, beim Loslassen fällt der Motor in den Schubbetrieb. Dazu Anlasser, träges Hochdrehen und Leerlaufregler.
+- **Räumlich:** Motor vorn, Auspuff hinten. Im Innenraum klingt es gedämpft, offene Türen und eine offene Haube lassen mehr durch. In Wüste und Prüfhalle ist der Klang gleich, ohne Hall.
+- **Türen, Hauben, Schritte:** echte Aufnahmen. Der Schlag kommt genau dann, wenn die Tür ins Schloss fällt. Schritte klingen auf Sand und Hallenboden verschieden.
+- **Hecktüren:** Die ganze Türfläche öffnet und schließt, auch Reserverad, Leiter, Scheibe und die offene Laderaumöffnung.
+- **Innenraum:** In Cockpit, Lenkrad, Mittelkonsole und den anderen Innenansichten bewegt man sich frei bis zur Rückbank, am PC mit WASD oder Mausrad, am Handy mit zwei Fingern.
+- **Prüfstand:** Der Wechsel aus der Wüste wird im Hintergrund vorbereitet, Spiegel und Bildschirm teilen sich ihre Shader-Programme.
+- **Rundgang am Handy:** Der Laufkreis reagiert erst auf eine Bewegung und bleibt nicht mehr hängen. In der Halle hält man Abstand zu Roller, Gebläse und Regalen.
+- **Handy:** Leichte Fassung des Modells mit einem Drittel der Dreiecke und derselben Form, kleinere Dateien und eine Auflösung, die sich an die Grafikleistung des Geräts anpasst.
 
 ## Neu in V21
 
@@ -49,6 +60,8 @@ Die Ansicht „Cockpit“ zeigt das Modell als Rechtslenker. Die Sitzflächen, S
 | `assets/docs/` | Steuergeräte-Dokumentation (PDF, Word und Vorschauseiten) |
 | `assets/audio/`, `assets/img/`, `media/` | Töne, Bilder, Intro-Videos |
 | `assets/env/`, `assets/tex/`, `assets/licht-v21.bin`, `assets/innen-v21.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türverkleidungen, Lüftdüsen und Sitze |
+| `assets/leicht-v22.bin`, `assets/licht-m-v22.bin`, `assets/tex/*-m.webp` | Leichte Fassung des Modells, kleineres Licht und kleinere Texturen für Handys |
+| `assets/motorklang22.js` | Motorklang im eigenen Ton-Thread (Drehzahl und Last) |
 | `sw.js` | Offline-Speicher und Updates |
 | `.github/workflows/pages.yml` | Veröffentlicht jeden Push auf `main` automatisch |
 
@@ -61,3 +74,16 @@ Neue Dateien, die offline verfügbar sein sollen, zusätzlich in `sw.js` unter `
 ## Quellen
 
 Landschaft, Himmel, Umgebungslicht, Hallenlicht und Oberflächentexturen sind eigene Berechnungen ohne fremde Fotos. 3D-Bibliothek: three.js, Lizenz MIT.
+
+Klänge (gekürzt, gefiltert und gemischt), alle von [freesound.org](https://freesound.org):
+
+| Verwendung | Aufnahme | Lizenz |
+|---|---|---|
+| Motor | „BMW 640D Gran Coupe engine reverse mono“ von [Soundholder](https://freesound.org/people/Soundholder/sounds/425508/) | CC BY 3.0 |
+| Anlasser | „Car door close, engine start“ von [Frederik_Sunne](https://freesound.org/people/Frederik_Sunne/sounds/324138/) | CC BY 4.0 |
+| Schritte in der Halle | „steps-on-stone01“ von [Erdie](https://freesound.org/s/41579/), kretopi (406745 bis 406749) | CC BY 4.0, CC0 |
+| Schritte im Sand | Ali_6868 (384871 bis 384880), worthahep88 (319224) | CC0 |
+| Türen | monotraum (208695, Audi), j1987 (123020, Volvo) | CC0 |
+| Hauben und Hecktüren | Tokyoshowdown (264892), jackthemurray (433591) | CC0 |
+
+Der Warn-Gong ist eine eigene Nachbildung.

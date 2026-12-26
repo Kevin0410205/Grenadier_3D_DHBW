@@ -1,17 +1,20 @@
-/* Grenadier 3D Explorer · Service Worker V21
+/* Grenadier 3D Explorer · Service Worker V22
    - GitHub Actions ersetzt __GRENADIER_BUILD_ID__ bei jedem Push. Dadurch erkennt jede installierte App das Update.
    - CORE   wird bei der Installation vollständig gespeichert (App startet danach offline).
    - EXTRA  (Dokumente, Töne, Explosionsbild) wird im Hintergrund oder bei der ersten Nutzung gespeichert.
    - MEDIA  Intro-Videos; HQ_MEDIA nur über den Knopf „Offline speichern“. */
 const BUILD_TOKEN='__GRENADIER_BUILD_ID__';
-const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v21':BUILD_TOKEN;
+const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v22':BUILD_TOKEN;
 const SHELL_PREFIX='grenadier-shell-';
 const VERSION=SHELL_PREFIX+BUILD_ID;
 const MEDIA_CACHE='grenadier-media-v21';
 const SCOPE=self.registration.scope;
 const HOME=new URL('./index.html',SCOPE).href;
-const CORE=['./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-info.json','./install.html','./404.html',
- './assets/licht-v21.bin',
+/* Handys und PCs nutzen verschieden große Dateien. Vorab gespeichert wird nur die eigene Fassung, die andere bei Bedarf. */
+const HANDY=/Mobi|Android|iPhone|iPod/i.test(self.navigator?.userAgent||'');
+const NUR_PC=['./assets/licht-v21.bin','./assets/tex/aussen.webp','./assets/tex/gummi.webp','./assets/tex/guss.webp','./assets/tex/himmel.webp','./assets/tex/kunststoff.webp','./assets/tex/lack.webp','./assets/tex/leder-fein.webp','./assets/tex/leder-grob.webp','./assets/tex/loch.webp','./assets/tex/riffel.webp','./assets/tex/teppich.webp'];
+const NUR_HANDY=['./assets/licht-m-v22.bin','./assets/leicht-v22.bin','./assets/tex/aussen-m.webp','./assets/tex/gummi-m.webp','./assets/tex/guss-m.webp','./assets/tex/himmel-m.webp','./assets/tex/kunststoff-m.webp','./assets/tex/lack-m.webp','./assets/tex/leder-fein-m.webp','./assets/tex/leder-grob-m.webp','./assets/tex/loch-m.webp','./assets/tex/riffel-m.webp','./assets/tex/teppich-m.webp'];
+const CORE=[...(HANDY?NUR_HANDY:NUR_PC),'./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-info.json','./install.html','./404.html',
  './assets/innen-v21.bin',
  './assets/env/halle-licht.webp',
  './assets/env/kabine.webp',
@@ -22,23 +25,12 @@ const CORE=['./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-i
  './assets/env/licht-nacht.webp',
  './assets/env/licht-tag.webp',
  './assets/env/boden-spiegel.webp',
- './assets/tex/aussen.webp',
  './assets/tex/boden.webp',
  './assets/tex/buerste.webp',
  './assets/tex/gebrauch.webp',
- './assets/tex/gummi.webp',
- './assets/tex/guss.webp',
- './assets/tex/himmel.webp',
- './assets/tex/kunststoff.webp',
- './assets/tex/lack.webp',
- './assets/tex/leder-fein.webp',
- './assets/tex/leder-grob.webp',
- './assets/tex/loch.webp',
- './assets/tex/riffel.webp',
  './assets/tex/sand.webp',
  './assets/tex/spur.webp',
  './assets/tex/staub.webp',
- './assets/tex/teppich.webp',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png',
  './assets/img/intro-cover-wide.webp','./assets/img/intro-cover-portrait.webp'];
 const EXTRA=[
@@ -56,16 +48,23 @@ const EXTRA=[
  './assets/img/intro-end-wide.webp',
  './assets/img/intro-end-portrait.webp',
  './assets/img/intro-end-square.webp',
- './assets/audio/bonnet-close.wav',
- './assets/audio/bonnet-open.wav',
- './assets/audio/idle.wav',
- './assets/audio/load.wav',
- './assets/audio/rear-close.wav',
- './assets/audio/rear-open.wav',
- './assets/audio/spanner-clink.wav',
- './assets/audio/suv-door-close.wav',
- './assets/audio/suv-door-open.wav',
+ './assets/audio/anlasser.wav',
+ './assets/audio/haube-auf.wav',
+ './assets/audio/haube-zu.wav',
+ './assets/audio/heck-auf.wav',
+ './assets/audio/heck-zu.wav',
+ './assets/audio/klappe-auf.wav',
+ './assets/audio/klappe-zu.wav',
+ './assets/audio/motor-fahrt.wav',
+ './assets/audio/motor-leerlauf.wav',
+ './assets/audio/schritte-halle.wav',
+ './assets/audio/schritte-sand.wav',
+ './assets/audio/tuer-auf-innen.wav',
+ './assets/audio/tuer-auf.wav',
+ './assets/audio/tuer-zu-innen.wav',
+ './assets/audio/tuer-zu.wav',
  './assets/audio/warning-gong.wav',
+ './assets/motorklang22.js',
  './assets/docs/page-1.webp',
  './assets/docs/page-2.webp',
  './assets/docs/page-3.webp',
@@ -90,7 +89,7 @@ const MEDIA=['./media/intro-wide.mp4','./media/intro-portrait.mp4'];
 const HQ_MEDIA=['./media/intro-wide-hq-v10.mp4','./media/intro-portrait-hq-v10.mp4','./media/intro-wide-720.mp4','./media/intro-portrait-720.mp4'];
 const urlFor=p=>new URL(p,SCOPE).href;
 const coreURLs=new Set([HOME,...CORE.map(urlFor)]);
-const extraURLs=new Set(EXTRA.map(urlFor));
+const extraURLs=new Set([...EXTRA,...(HANDY?NUR_PC:NUR_HANDY)].map(urlFor));
 const mediaURLs=new Set([...MEDIA,...HQ_MEDIA].map(urlFor));
 const usable=r=>r.ok&&r.status===200&&r.type!=='opaque';
 
@@ -120,7 +119,7 @@ async function cacheAll(force,client,includeHQ){
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  try{const cache=await caches.open(VERSION);
   await Promise.all([HOME,...CORE.map(urlFor)].map(async url=>{
-   const response=await fetch(new Request(url,{cache:'reload'}));
+   const response=await fetch(new Request(url,{cache:'no-cache'}));
    if(!usable(response))throw Error('PWA-Datei fehlt: '+url);
    if(url===HOME&&!response.headers.get('content-type')?.includes('text/html'))throw Error('App-Startdatei nicht verfügbar');
    await cache.put(url,response);}));
