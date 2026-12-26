@@ -1,24 +1,39 @@
-/* Grenadier 3D Explorer · Service Worker V18
+/* Grenadier 3D Explorer · Service Worker V20
    - GitHub Actions ersetzt __GRENADIER_BUILD_ID__ bei jedem Push. Dadurch erkennt jede installierte App das Update.
    - CORE   wird bei der Installation vollständig gespeichert (App startet danach offline).
    - EXTRA  (Dokumente, Töne, Explosionsbild) wird im Hintergrund oder bei der ersten Nutzung gespeichert.
    - MEDIA  Intro-Videos; HQ_MEDIA nur über den Knopf „Offline speichern“. */
 const BUILD_TOKEN='__GRENADIER_BUILD_ID__';
-const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v18':BUILD_TOKEN;
+const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v20':BUILD_TOKEN;
 const SHELL_PREFIX='grenadier-shell-';
 const VERSION=SHELL_PREFIX+BUILD_ID;
-const MEDIA_CACHE='grenadier-media-v16';
+const MEDIA_CACHE='grenadier-media-v20';
 const SCOPE=self.registration.scope;
 const HOME=new URL('./index.html',SCOPE).href;
 const CORE=['./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-info.json','./install.html','./404.html',
- './assets/licht-v17.bin',
- './assets/env/wueste.webp',
+ './assets/licht-v20.bin',
+ './assets/env/halle-licht.webp',
  './assets/env/kabine.webp',
+ './assets/env/kulisse-tag-m-a.webp',
+ './assets/env/kulisse-tag-m-b.webp',
+ './assets/env/kulisse-tag-m-k.webp',
+ './assets/env/licht-halle.webp',
+ './assets/env/licht-nacht.webp',
+ './assets/env/licht-tag.webp',
+ './assets/env/boden-spiegel.webp',
+ './assets/tex/aussen.webp',
  './assets/tex/boden.webp',
+ './assets/tex/buerste.webp',
+ './assets/tex/gebrauch.webp',
+ './assets/tex/gummi.webp',
+ './assets/tex/guss.webp',
  './assets/tex/himmel.webp',
  './assets/tex/kunststoff.webp',
+ './assets/tex/lack.webp',
  './assets/tex/leder-fein.webp',
  './assets/tex/leder-grob.webp',
+ './assets/tex/loch.webp',
+ './assets/tex/riffel.webp',
  './assets/tex/sand.webp',
  './assets/tex/spur.webp',
  './assets/tex/staub.webp',
@@ -26,6 +41,15 @@ const CORE=['./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-i
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png',
  './assets/img/intro-cover-wide.webp','./assets/img/intro-cover-portrait.webp'];
 const EXTRA=[
+ './assets/env/kulisse-nacht-a.webp',
+ './assets/env/kulisse-nacht-b.webp',
+ './assets/env/kulisse-nacht-k.webp',
+ './assets/env/kulisse-nacht-m-a.webp',
+ './assets/env/kulisse-nacht-m-b.webp',
+ './assets/env/kulisse-nacht-m-k.webp',
+ './assets/env/kulisse-tag-a.webp',
+ './assets/env/kulisse-tag-b.webp',
+ './assets/env/kulisse-tag-k.webp',
  './assets/img/explosion.webp',
  './assets/img/explosion-anchors.json',
  './assets/img/intro-end-wide.webp',
