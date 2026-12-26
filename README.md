@@ -1,8 +1,19 @@
-# INEOS Grenadier · 3D Explorer V20
+# INEOS Grenadier · 3D Explorer V21
 
 Interaktives Studienmodell des INEOS Grenadier: drehbares 3D-Modell mit Rundgang zu Fuß, 17 Steuergeräte mit Dokumentation, Explosionsansicht und modellbasierte Prüfstandssimulation. Läuft im Browser und als installierbare App (PWA), auch offline.
 
 Studienprojekt. Keine offizielle Anwendung von INEOS Automotive.
+
+## Neu in V21
+
+- **Türverkleidungen:** alle vier Türen neu geformt nach Fotos des Fahrzeugs, mit geschwungener Armlehne, Griffmulde, Türtasche, Lautsprecher, genähten Lederflächen und Türöffner im Chromrahmen.
+- **Lüftdüsen:** Die mittleren Düsen sitzen in einem geschlossenen Gehäuse mit Lamellen und Kompass. Die runden Außendüsen haben einen eigenen Topf und überlappen nicht mehr mit Armaturenbrett und Tür.
+- **Sitze:** Vordersitze und Rückbank neu aufgebaut, mit gewölbten Wangen, Polsterbahnen, Doppelnähten und gleichem Leder vorn und hinten.
+- **Einzelansicht:** In der Explosionsansicht zeigt ein Klick auf einen Namen oder ein Teil nur dieses Teil als drehbare Nahaufnahme. ‹ und › blättern weiter, „Alle Teile“ oder Escape führt zurück.
+- **Umschalten:** Fahrzeug, Steuergeräte und Explosionsansicht teilen sich ihre Shader-Programme. Beim Wechsel wird nichts mehr nachträglich übersetzt.
+- **Farbabstimmung:** Weißabgleich, Kontrast und Sättigung sind für Wüste, Innenraum, Nacht, Prüfhalle und Explosionsansicht einzeln eingestellt.
+- **Schatten im Sand:** An den Reifen ist der Schatten scharf und dunkel, mit dem Abstand wird er weicher wie bei echter Sonne. Der Sand zeigt auch im Schatten seine Rippen. Die Steine haben Bruchflächen, Struktur und einen eigenen Schatten.
+- **Licht und Intro:** Das vorberechnete Licht gilt für die neuen Teile, das Intro ist damit neu aufgenommen.
 
 ## Neu in V20
 
@@ -37,7 +48,7 @@ Die Ansicht „Cockpit“ zeigt das Modell als Rechtslenker. Die Sitzflächen, S
 | `assets/app.js` | 3D-Programm (three.js, Fahrzeugmodell, Simulation) |
 | `assets/docs/` | Steuergeräte-Dokumentation (PDF, Word und Vorschauseiten) |
 | `assets/audio/`, `assets/img/`, `media/` | Töne, Bilder, Intro-Videos |
-| `assets/env/`, `assets/tex/`, `assets/licht-v20.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen und vorberechnete Schatten |
+| `assets/env/`, `assets/tex/`, `assets/licht-v21.bin`, `assets/innen-v21.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türverkleidungen, Lüftdüsen und Sitze |
 | `sw.js` | Offline-Speicher und Updates |
 | `.github/workflows/pages.yml` | Veröffentlicht jeden Push auf `main` automatisch |
 

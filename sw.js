@@ -1,17 +1,18 @@
-/* Grenadier 3D Explorer · Service Worker V20
+/* Grenadier 3D Explorer · Service Worker V21
    - GitHub Actions ersetzt __GRENADIER_BUILD_ID__ bei jedem Push. Dadurch erkennt jede installierte App das Update.
    - CORE   wird bei der Installation vollständig gespeichert (App startet danach offline).
    - EXTRA  (Dokumente, Töne, Explosionsbild) wird im Hintergrund oder bei der ersten Nutzung gespeichert.
    - MEDIA  Intro-Videos; HQ_MEDIA nur über den Knopf „Offline speichern“. */
 const BUILD_TOKEN='__GRENADIER_BUILD_ID__';
-const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v20':BUILD_TOKEN;
+const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v21':BUILD_TOKEN;
 const SHELL_PREFIX='grenadier-shell-';
 const VERSION=SHELL_PREFIX+BUILD_ID;
-const MEDIA_CACHE='grenadier-media-v20';
+const MEDIA_CACHE='grenadier-media-v21';
 const SCOPE=self.registration.scope;
 const HOME=new URL('./index.html',SCOPE).href;
 const CORE=['./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-info.json','./install.html','./404.html',
- './assets/licht-v20.bin',
+ './assets/licht-v21.bin',
+ './assets/innen-v21.bin',
  './assets/env/halle-licht.webp',
  './assets/env/kabine.webp',
  './assets/env/kulisse-tag-m-a.webp',
