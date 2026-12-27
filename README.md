@@ -1,8 +1,20 @@
-# INEOS Grenadier · 3D Explorer V23
+# INEOS Grenadier · 3D Explorer V24
 
 Interaktives Studienmodell des INEOS Grenadier: drehbares 3D-Modell mit Rundgang zu Fuß, 17 Steuergeräte mit Dokumentation, Explosionsansicht und modellbasierte Prüfstandssimulation. Läuft im Browser und als installierbare App (PWA), auch offline.
 
 Studienprojekt. Keine offizielle Anwendung von INEOS Automotive.
+
+## Neu in V24
+
+- **Tankklappe:** Die orange Zierlinie ist an der Klappe getrennt und schwenkt mit ihr auf.
+- **Offene Türen:** Umgebung und Lack behalten ihre Helligkeit. Nur der Innenraum wird etwas heller, so weit wie die Tür offen steht.
+- **Türen innen:** Armlehnen mit Einsatz, Griffschale und Naht, Fensterheber mit Griffmulden und Zeichen (Fahrertür mit vier Tasten), vorn zwei Tasten zum Ver- und Entriegeln am Türöffner.
+- **Sicherheitsgurte:** Gurtband mit Webkante und Gewebe, Umlenker, Gurtaustritt, Zunge und Schlösser mit roter Taste an allen fünf Plätzen.
+- **Ein- und Aussteigen im Rundgang:** Herantreten, Trittbrett, Ducken, Hinsetzen und Nachfedern, die Tür fällt danach zu. Beim Aussteigen in umgekehrter Reihenfolge.
+- **Handy:** Der Wechsel zwischen Außenansicht und Innenraum blendet weich über, statt durch die Karosserie zu fliegen. Spiegel und Helligkeit sind sofort passend.
+- **Steuergeräte:** Einbauorte mit Dokumentation, Werkstattfoto, INEOS-Teilekatalog und Einbauunterlagen abgeglichen. DDE, EHPS und ESC haben eigene Bauteile im Motorraum, ACM und AdBlue-Steuergerät sind versetzt. Der Ort des ESC ist aus dem Werkstattfoto abgeleitet und nicht durch eine Unterlage belegt.
+- **Motorraum und Steuergeräteansicht:** Der Motorraum ist heller, damit die Bauteile unter der offenen Haube zu erkennen sind. Die Steuergeräteansicht im Innenraum ist nicht mehr überbelichtet.
+- **Handy, Details:** Ziernähte an Türen und Sitzen bleiben auch in der leichten Fassung sichtbar.
 
 ## Neu in V23
 
@@ -69,8 +81,8 @@ Die Ansicht „Cockpit“ zeigt das Modell als Rechtslenker. Die Sitzflächen, S
 | `assets/app.js` | 3D-Programm (three.js, Fahrzeugmodell, Simulation) |
 | `assets/docs/` | Steuergeräte-Dokumentation (PDF, Word und Vorschauseiten) |
 | `assets/audio/`, `assets/img/`, `media/` | Töne, Bilder, Intro-Videos |
-| `assets/env/`, `assets/tex/`, `assets/licht-v23.bin`, `assets/teile-v23.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türen, Armaturenbrett, Sitze, Kofferraum und Unterboden |
-| `assets/leicht-v23.bin`, `assets/licht-m-v23.bin`, `assets/tex/*-m.webp` | Leichte Fassung des Modells, kleineres Licht und kleinere Texturen für Handys |
+| `assets/env/`, `assets/tex/`, `assets/licht-v24.bin`, `assets/teile-v24.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türen, Armaturenbrett, Sitze, Kofferraum und Unterboden |
+| `assets/leicht-v24.bin`, `assets/licht-m-v24.bin`, `assets/tex/*-m.webp` | Leichte Fassung des Modells, kleineres Licht und kleinere Texturen für Handys |
 | `assets/motorklang22.js` | Motorklang im eigenen Ton-Thread (Drehzahl und Last) |
 | `sw.js` | Offline-Speicher und Updates |
 | `.github/workflows/pages.yml` | Veröffentlicht jeden Push auf `main` automatisch |

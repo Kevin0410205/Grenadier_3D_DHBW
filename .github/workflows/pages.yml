@@ -56,7 +56,7 @@ jobs:
           cp index.html sw.js manifest.webmanifest install.html 404.html .nojekyll _site/
           cp -R assets icons media _site/
           # Reste älterer Versionen nicht mit veröffentlichen
-          rm -f _site/assets/licht-v17.bin _site/assets/licht-v19.bin _site/assets/licht-v21.bin _site/assets/innen-v21.bin _site/assets/licht-m-v22.bin _site/assets/leicht-v22.bin
+          rm -f _site/assets/licht-v17.bin _site/assets/licht-v19.bin _site/assets/licht-v21.bin _site/assets/innen-v21.bin _site/assets/licht-m-v22.bin _site/assets/leicht-v22.bin _site/assets/licht-v23.bin _site/assets/licht-m-v23.bin _site/assets/leicht-v23.bin _site/assets/teile-v23.bin
           for alt in bonnet-close bonnet-open idle load rear-close rear-open spanner-clink suv-door-close suv-door-open; do rm -f "_site/assets/audio/$alt.wav"; done
           sed -i "s/__GRENADIER_BUILD_ID__/${GITHUB_SHA}/g" _site/sw.js _site/index.html
           printf '{\n  "build_id": "%s",\n  "deployed_at": "%s"\n}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/build-info.json
