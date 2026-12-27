@@ -18,7 +18,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Repository laden
@@ -55,6 +55,9 @@ jobs:
           rm -rf _site && mkdir _site
           cp index.html sw.js manifest.webmanifest install.html 404.html .nojekyll _site/
           cp -R assets icons media _site/
+          # Reste älterer Versionen nicht mit veröffentlichen
+          rm -f _site/assets/licht-v17.bin _site/assets/licht-v19.bin _site/assets/licht-v21.bin _site/assets/innen-v21.bin _site/assets/licht-m-v22.bin _site/assets/leicht-v22.bin
+          for alt in bonnet-close bonnet-open idle load rear-close rear-open spanner-clink suv-door-close suv-door-open; do rm -f "_site/assets/audio/$alt.wav"; done
           sed -i "s/__GRENADIER_BUILD_ID__/${GITHUB_SHA}/g" _site/sw.js _site/index.html
           printf '{\n  "build_id": "%s",\n  "deployed_at": "%s"\n}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/build-info.json
 
@@ -64,8 +67,27 @@ jobs:
       - name: Website hochladen
         uses: actions/upload-pages-artifact@v5
         with:
+          # eigener Name je Versuch, damit „Re-run jobs“ nicht zwei gleichnamige Pakete vorfindet
+          name: github-pages-${{ github.run_attempt }}
           path: ./_site
+
+      - name: Kurz warten, bis GitHub das Paket gelistet hat
+        run: sleep 8
 
       - name: Website veröffentlichen
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Warten vor dem zweiten Versuch
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Website veröffentlichen (zweiter Versuch)
+        id: deployment2
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

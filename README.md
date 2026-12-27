@@ -1,8 +1,18 @@
-# INEOS Grenadier · 3D Explorer V22
+# INEOS Grenadier · 3D Explorer V23
 
 Interaktives Studienmodell des INEOS Grenadier: drehbares 3D-Modell mit Rundgang zu Fuß, 17 Steuergeräte mit Dokumentation, Explosionsansicht und modellbasierte Prüfstandssimulation. Läuft im Browser und als installierbare App (PWA), auch offline.
 
 Studienprojekt. Keine offizielle Anwendung von INEOS Automotive.
+
+## Neu in V23
+
+- **Armaturenbrett und Türen:** Die runden Außendüsen sitzen auf beiden Seiten bündig in einer durchgehenden Blende mit Rippenfeld. Türverkleidung, Dichtung und A-Säule schließen daran an, auch bei offener Tür.
+- **Kofferraum:** Seitenverkleidungen in einem Stück mit Ablage und Haken, geformte Matte, Zurrschienen, geriffelte Ladekante und Schloss. Die frei schwebenden Leisten sind weg.
+- **Unterboden:** neu aufgebaut mit Leiterrahmen, Achsen, Lenkern, Federn, Dämpfern, Lenkung, Getriebe, Verteilergetriebe, Gelenkwellen, Abgasanlage, Tank und Schutzplatten. Die Öffnung unter dem Heckstoßfänger ist geschlossen. Rost, Guss, Schutzlack und Hitzeblech haben eigene Oberflächen.
+- **Licht außen:** Der Sand vor dem Fahrzeug flackert nicht mehr. Scheinwerfer, Tag und Nacht blenden gleichmäßig über, beide Scheinwerfer leuchten gleich. Spiegelungen auf dem Lack ändern sich beim Anhalten nicht mehr sprunghaft.
+- **Rückfahrkamera:** kein schwarzes Loch mehr, der Himmel ist vollständig zu sehen.
+- **Intro:** läuft immer ganz durch, neu aufgenommen mit dem aktuellen Fahrzeug. Im Hochformat sind Cockpit und Front ganz im Bild.
+- **GitHub-Ablauf:** Scheitert das Veröffentlichen kurzzeitig, wiederholt der Ablauf den Schritt selbst.
 
 ## Neu in V22
 
@@ -59,8 +69,8 @@ Die Ansicht „Cockpit“ zeigt das Modell als Rechtslenker. Die Sitzflächen, S
 | `assets/app.js` | 3D-Programm (three.js, Fahrzeugmodell, Simulation) |
 | `assets/docs/` | Steuergeräte-Dokumentation (PDF, Word und Vorschauseiten) |
 | `assets/audio/`, `assets/img/`, `media/` | Töne, Bilder, Intro-Videos |
-| `assets/env/`, `assets/tex/`, `assets/licht-v21.bin`, `assets/innen-v21.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türverkleidungen, Lüftdüsen und Sitze |
-| `assets/leicht-v22.bin`, `assets/licht-m-v22.bin`, `assets/tex/*-m.webp` | Leichte Fassung des Modells, kleineres Licht und kleinere Texturen für Handys |
+| `assets/env/`, `assets/tex/`, `assets/licht-v23.bin`, `assets/teile-v23.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türen, Armaturenbrett, Sitze, Kofferraum und Unterboden |
+| `assets/leicht-v23.bin`, `assets/licht-m-v23.bin`, `assets/tex/*-m.webp` | Leichte Fassung des Modells, kleineres Licht und kleinere Texturen für Handys |
 | `assets/motorklang22.js` | Motorklang im eigenen Ton-Thread (Drehzahl und Last) |
 | `sw.js` | Offline-Speicher und Updates |
 | `.github/workflows/pages.yml` | Veröffentlicht jeden Push auf `main` automatisch |
@@ -69,11 +79,13 @@ Die Ansicht „Cockpit“ zeigt das Modell als Rechtslenker. Die Sitzflächen, S
 
 `Settings → Pages → Source: GitHub Actions` einstellen. Danach veröffentlicht jeder Push auf `main` die Website neu. Die Versionsnummer wird dabei automatisch gesetzt.
 
+Schlägt ein Lauf fehl: `Actions` → links `Grenadier auf GitHub Pages veröffentlichen` → rechts `Run workflow`. Das startet einen neuen Lauf mit demselben Stand.
+
 Neue Dateien, die offline verfügbar sein sollen, zusätzlich in `sw.js` unter `EXTRA` eintragen.
 
 ## Quellen
 
-Landschaft, Himmel, Umgebungslicht, Hallenlicht und Oberflächentexturen sind eigene Berechnungen ohne fremde Fotos. 3D-Bibliothek: three.js, Lizenz MIT.
+Landschaft, Himmel, Umgebungslicht, Hallenlicht und Oberflächentexturen sind eigene Berechnungen. Rost und Schutzlack am Unterboden beruhen auf den Fotos „Rust Coarse 01“ und „Rusty Metal 02“ von [Poly Haven](https://polyhaven.com), Lizenz CC0. 3D-Bibliothek: three.js, Lizenz MIT.
 
 Klänge (gekürzt, gefiltert und gemischt), alle von [freesound.org](https://freesound.org):
 
