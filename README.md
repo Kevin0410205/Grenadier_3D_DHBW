@@ -1,8 +1,18 @@
-# INEOS Grenadier · 3D Explorer V24
+# INEOS Grenadier · 3D Explorer V25
 
 Interaktives Studienmodell des INEOS Grenadier: drehbares 3D-Modell mit Rundgang zu Fuß, 17 Steuergeräte mit Dokumentation, Explosionsansicht und modellbasierte Prüfstandssimulation. Läuft im Browser und als installierbare App (PWA), auch offline.
 
 Studienprojekt. Keine offizielle Anwendung von INEOS Automotive.
+
+## Neu in V25
+
+- **Explosionsansicht auf Tablets:** Die Beschriftung steht neben den Teilen, das Fahrzeug nutzt die freie Fläche und erscheint in der vollen Auflösung des Bildschirms.
+- **Ältere Tablets:** Auch in älteren Browsern laufen 3D-Ansicht und Explosionsansicht vollständig, geprüft mit Chrome-Fassungen von 2021 und 2022. Funktionen, die dort und in iPadOS 15 und 16 fehlen, bringt die Seite selbst mit.
+- **Speichermangel:** Entzieht das Gerät der Seite die Grafik, startet sie sparsamer neu und kehrt in dieselbe Ansicht zurück. Ohne 3D zeigt die Explosionsansicht scharfe Einzelbilder statt einer groben Bildfolge.
+- **Leistung:** Gleichartige Teile werden gemeinsam gezeichnet (rund 120 statt über 400 Zeichenaufrufe), entfernte Teile mit weniger Dreiecken, verdeckte Flächen gar nicht mehr. Der Grafikspeicher sinkt um rund ein Viertel.
+- **Anpassung an das Gerät:** Schon hinter dem Intro wird gemessen, wie schnell das Gerät ist. In der Bewegung sinken bei Bedarf Auflösung und Feinstruktur, im Stand ist das Bild wieder scharf.
+- **Handy und Tablet, Details:** Zeichen auf den Tasten der Mittelkonsole, Lochung am Lenkrad und Schrift auf den Reifen sind jetzt auch dort zu sehen.
+- **Intro:** Das Schlussbild mit „made by TMT24“ passt auf jedes Bildschirmformat.
 
 ## Neu in V24
 
@@ -82,7 +92,9 @@ Die Ansicht „Cockpit“ zeigt das Modell als Rechtslenker. Die Sitzflächen, S
 | `assets/docs/` | Steuergeräte-Dokumentation (PDF, Word und Vorschauseiten) |
 | `assets/audio/`, `assets/img/`, `media/` | Töne, Bilder, Intro-Videos |
 | `assets/env/`, `assets/tex/`, `assets/licht-v24.bin`, `assets/teile-v24.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türen, Armaturenbrett, Sitze, Kofferraum und Unterboden |
-| `assets/leicht-v24.bin`, `assets/licht-m-v24.bin`, `assets/tex/*-m.webp` | Leichte Fassung des Modells, kleineres Licht und kleinere Texturen für Handys |
+| `assets/leicht-v25.bin`, `assets/grob-v25.bin` | Vereinfachte Stufen des Modells für entfernte Teile, Handys und Tablets |
+| `assets/licht-m-v25.bin`, `assets/tex/*-m.webp` | Kleineres Licht und kleinere Texturen für Handys und Tablets |
+| `assets/img/explosion/` | Einzelbilder der Explosionsansicht für Geräte ohne 3D |
 | `assets/motorklang22.js` | Motorklang im eigenen Ton-Thread (Drehzahl und Last) |
 | `sw.js` | Offline-Speicher und Updates |
 | `.github/workflows/pages.yml` | Veröffentlicht jeden Push auf `main` automatisch |
