@@ -1,8 +1,17 @@
-# INEOS Grenadier · 3D Explorer V25
+# INEOS Grenadier · 3D Explorer V26
 
 Interaktives Studienmodell des INEOS Grenadier: drehbares 3D-Modell mit Rundgang zu Fuß, 17 Steuergeräte mit Dokumentation, Explosionsansicht und modellbasierte Prüfstandssimulation. Läuft im Browser und als installierbare App (PWA), auch offline.
 
 Studienprojekt. Keine offizielle Anwendung von INEOS Automotive.
+
+## Neu in V26
+
+- **Wechsel in die Explosionsansicht:** Die Ansicht beginnt sofort mit fertigen, scharfen Bildern. Die Grafik des Geräts hat in diesem Moment nichts zu tun. Bisher wurden genau dann bis zu 21 Shaderprogramme übersetzt und rund 15 große Texturen geladen.
+- **3D erst, wenn alles bereit ist:** Schnelle Computer bereiten die drehbare Ansicht im Hintergrund in kleinen Portionen vor und blenden dann über. Handys, Tablets und schwächere Computer bleiben bei den Bildern und holen 3D erst zum Drehen.
+- **Nahaufnahmen:** Jedes der 38 Bauteile erscheint nach dem Antippen sofort als scharfes Bild, auch ganz ohne 3D. Schnelle Geräte zeigen es kurz darauf drehbar, schwächere erst, wenn man daran zieht.
+- **Zurück zum Fahrzeug:** Die 3D-Ansicht bleibt unverändert stehen und ist sofort wieder da.
+- **Weniger Rechenarbeit beim Start:** 50 statt 67 Shaderprogramme, für die Explosionsansicht 30 statt 46. Alle Vorbereitungen warten jetzt, bis die Grafik frei ist.
+- **Grafikabbruch:** Falls das Gerät der Seite trotzdem die Grafik entzieht, bleibt die Explosionsansicht als Bild stehen. Mit `?bericht` am Ende der Adresse zeigt die Seite, was davor geschah. Der Bericht bleibt auf dem Gerät.
 
 ## Neu in V25
 
@@ -94,7 +103,8 @@ Die Ansicht „Cockpit“ zeigt das Modell als Rechtslenker. Die Sitzflächen, S
 | `assets/env/`, `assets/tex/`, `assets/licht-v24.bin`, `assets/teile-v24.bin` | Rundbilder und Spiegelungen der Umgebung, Oberflächentexturen, vorberechnete Schatten sowie Türen, Armaturenbrett, Sitze, Kofferraum und Unterboden |
 | `assets/leicht-v25.bin`, `assets/grob-v25.bin` | Vereinfachte Stufen des Modells für entfernte Teile, Handys und Tablets |
 | `assets/licht-m-v25.bin`, `assets/tex/*-m.webp` | Kleineres Licht und kleinere Texturen für Handys und Tablets |
-| `assets/img/explosion/` | Einzelbilder der Explosionsansicht für Geräte ohne 3D |
+| `assets/img/explosion/`, `assets/img/explosion-a.bin`, `explosion-b.bin` | Bilder der Explosionsansicht: 64 scharfe für den Stand, 190 kleinere für die Bewegung |
+| `assets/img/teile/` | Nahaufnahme je Bauteil |
 | `assets/motorklang22.js` | Motorklang im eigenen Ton-Thread (Drehzahl und Last) |
 | `sw.js` | Offline-Speicher und Updates |
 | `.github/workflows/pages.yml` | Veröffentlicht jeden Push auf `main` automatisch |

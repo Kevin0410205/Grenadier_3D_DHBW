@@ -1,10 +1,10 @@
-/* Grenadier 3D Explorer · Service Worker V25
+/* Grenadier 3D Explorer · Service Worker V26
    - GitHub Actions ersetzt __GRENADIER_BUILD_ID__ bei jedem Push. Dadurch erkennt jede installierte App das Update.
    - CORE   wird bei der Installation vollständig gespeichert (App startet danach offline).
    - EXTRA  (Dokumente, Töne, Explosionsbild) wird im Hintergrund oder bei der ersten Nutzung gespeichert.
    - MEDIA  Intro-Videos; HQ_MEDIA nur über den Knopf „Offline speichern“. */
 const BUILD_TOKEN='__GRENADIER_BUILD_ID__';
-const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v25':BUILD_TOKEN;
+const BUILD_ID=BUILD_TOKEN.startsWith('__')?'local-v26':BUILD_TOKEN;
 const SHELL_PREFIX='grenadier-shell-';
 const VERSION=SHELL_PREFIX+BUILD_ID;
 const MEDIA_CACHE='grenadier-media-v24';
@@ -13,7 +13,7 @@ const HOME=new URL('./index.html',SCOPE).href;
 /* Handys und PCs nutzen verschieden große Dateien. Vorab gespeichert wird nur die eigene Fassung, die andere bei Bedarf. */
 const HANDY=/Mobi|Android|iPhone|iPod/i.test(self.navigator?.userAgent||'')||self.location.search.includes('tablet');
 const NUR_PC=['./assets/licht-v24.bin','./assets/tex/aussen.webp','./assets/tex/gummi.webp','./assets/tex/gurt.webp','./assets/tex/guss.webp','./assets/tex/himmel.webp','./assets/tex/kunststoff.webp','./assets/tex/lack.webp','./assets/tex/leder-fein.webp','./assets/tex/leder-grob.webp','./assets/tex/loch.webp','./assets/tex/noppen.webp','./assets/tex/riffel.webp','./assets/tex/rost.webp','./assets/tex/schutz.webp','./assets/tex/teppich.webp'];
-const NUR_HANDY=['./assets/licht-m-v25.bin','./assets/tex/aussen-m.webp','./assets/tex/gummi-m.webp','./assets/tex/gurt-m.webp','./assets/tex/guss-m.webp','./assets/tex/himmel-m.webp','./assets/tex/kunststoff-m.webp','./assets/tex/lack-m.webp','./assets/tex/leder-fein-m.webp','./assets/tex/leder-grob-m.webp','./assets/tex/loch-m.webp','./assets/tex/noppen-m.webp','./assets/tex/riffel-m.webp','./assets/tex/rost-m.webp','./assets/tex/schutz-m.webp','./assets/tex/teppich-m.webp'];
+const NUR_HANDY=['./assets/img/explosion-a.bin','./assets/img/explosion/00.webp','./assets/img/explosion-anchors.json','./assets/licht-m-v25.bin','./assets/tex/aussen-m.webp','./assets/tex/gummi-m.webp','./assets/tex/gurt-m.webp','./assets/tex/guss-m.webp','./assets/tex/himmel-m.webp','./assets/tex/kunststoff-m.webp','./assets/tex/lack-m.webp','./assets/tex/leder-fein-m.webp','./assets/tex/leder-grob-m.webp','./assets/tex/loch-m.webp','./assets/tex/noppen-m.webp','./assets/tex/riffel-m.webp','./assets/tex/rost-m.webp','./assets/tex/schutz-m.webp','./assets/tex/teppich-m.webp'];
 const CORE=[...(HANDY?NUR_HANDY:NUR_PC),'./assets/app.js?v='+BUILD_TOKEN,'./manifest.webmanifest','./build-info.json','./install.html','./404.html',
  './assets/teile-v24.bin',
  './assets/leicht-v25.bin',
@@ -45,7 +45,10 @@ const EXTRA=[
  './assets/env/kulisse-tag-a.webp',
  './assets/env/kulisse-tag-b.webp',
  './assets/env/kulisse-tag-k.webp',
- './assets/img/explosion.webp',
+ './assets/img/explosion-a.bin',
+ './assets/img/explosion-b.bin',
+ ...Array.from({length:64},(_,i)=>'./assets/img/explosion/'+String(i).padStart(2,'0')+'.webp'),
+ ...'body fittings roof bonnet wing-right wing-left grille bumper door-front-right door-front-left door-rear-right door-rear-left tail-left tail-right fuel-flap floor interior dashboard steering overhead console armrest pedals seat-right seat-left bench engine-bay engine engine-cover fan frame underbody arches wheel-front-right wheel-front-left wheel-rear-right wheel-rear-left spare'.split(' ').map(n=>'./assets/img/teile/'+n+'.webp'),
  './assets/img/explosion-anchors.json',
  './assets/img/intro-end-wide.webp',
  './assets/img/intro-end-portrait.webp',
