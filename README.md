@@ -1,8 +1,16 @@
-# INEOS Grenadier · 3D Explorer V26
+# INEOS Grenadier · 3D Explorer V27
 
 Interaktives Studienmodell des INEOS Grenadier: drehbares 3D-Modell mit Rundgang zu Fuß, 17 Steuergeräte mit Dokumentation, Explosionsansicht und modellbasierte Prüfstandssimulation. Läuft im Browser und als installierbare App (PWA), auch offline.
 
 Studienprojekt. Keine offizielle Anwendung von INEOS Automotive.
+
+## Neu in V27
+
+- **Kein Lichtflackern mehr beim Warnblinker:** Jedes Blinken hat das Bild bisher für 0,2 Sekunden auf eine einfachere Darstellung umgeschaltet und danach zurück. Dadurch sprangen Lüftungsleiste, Nähte und Lenkrad rund fünfmal je Sekunde in der Helligkeit. Jetzt blinken nur noch die Leuchten selbst.
+- **Ruhiges Bild im Stand:** Nur echte Bewegung schaltet auf die schnelle Darstellung um. Antippen, Schalter und im Hintergrund geladene Bilder ändern nichts mehr an der Bildgüte.
+- **Kein Zurückspringen nach dem Drehen:** Das Auslaufen der Kamera endet, sobald man es nicht mehr sieht. Das scharfe Bild erscheint dadurch früher und bleibt stehen.
+- **Bewegung und Stand sind gleich hell:** Auffällige Bauteile behalten beim Drehen ihre feine Form, und die Schattierung im Sand bleibt erhalten.
+- **Langsame Geräte:** Beim Blinken wechseln nur noch zwei fertige Bilder. Die Grafik hat dabei nichts zu rechnen.
 
 ## Neu in V26
 
